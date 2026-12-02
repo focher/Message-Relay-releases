@@ -32,9 +32,12 @@ Your settings and your pairing carry over: the Mac agent renames its folder at
 launch, the Windows installer renames its own before it writes. Two things do
 not, and neither can be helped.
 
-- **macOS permissions have to be granted again.** Full Disk Access and
-  Automation are keyed to the bundle identifier, which changed. The agent asks
-  on first launch; the old entries in System Settings point at nothing.
+- **macOS permissions have to be granted again.** Full Disk Access,
+  Automation and Local Network are all keyed to the bundle identifier, which
+  changed. The agent asks on first launch; the old entries in System Settings
+  point at nothing. Until Local Network is granted the PC cannot find the Mac
+  on its own — *Copy Pairing String* from the menu bar still works, because it
+  carries the address.
 - **Upgrade both halves together.** The Bonjour service type changed too, so a
   1.x client cannot find a 2.x agent, or the other way round.
 
@@ -62,8 +65,8 @@ installed, including yours — [what that means](https://messagerelay.app/risks)
 Every version in [CHANGELOG.md](CHANGELOG.md) lists the SHA-256 of both files.
 
 ```
-shasum -a 256 Message-Relay-2.0.0.dmg                      # macOS
-certutil -hashfile Message-Relay-Setup-2.0.0.exe SHA256    # Windows
+shasum -a 256 Message-Relay-2.0.1.dmg                      # macOS
+certutil -hashfile Message-Relay-Setup-2.0.1.exe SHA256    # Windows
 ```
 
 ## Help
