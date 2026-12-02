@@ -6,6 +6,61 @@ working. The current one is always at
 
 ---
 
+## 2.0.0 — 2 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-2.0.0.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-2.0.0.exe)
+
+```
+9ebc02cca65c0995e95de3ac2501975a2826b761fe05608e4fe5530408a98b8b  Message-Relay-2.0.0.dmg
+151fc975b322c4d370f41f6ad9cf8b06cc2c16cf9e4e3ee07edbb2ce68997d8e  Message-Relay-Setup-2.0.0.exe
+```
+
+### Changed
+
+- **The rename is now complete, including the parts that were deliberately
+  left alone in 1.12.0.** That release renamed everything a person reads and
+  kept four identifiers at their old spelling, because each of them had a cost
+  attached. This release pays those costs. A major version because of what
+  follows, not because of what it adds.
+
+  The bundle identifier is now `com.focher.messagerelay`. macOS keys Full Disk
+  Access and Automation to the identifier, so **those two permissions have to
+  be granted again** — the agent asks on first launch. The old grants stay in
+  System Settings pointing at nothing until you remove them.
+
+  The Bonjour service type is now `_messagerelay._tcp`. It is on the wire, so a
+  1.x client cannot see a 2.x agent and a 2.x client cannot see a 1.x one.
+  **Upgrade both halves together.**
+
+  `/api/v1/health` now answers `"service": "message-relay"`. Anything matching
+  on the old value needs updating.
+
+  Settings have moved to `~/Library/Application Support/MessageRelay` on the
+  Mac and `%APPDATA%\MessageRelay` on the PC.
+
+- **Your settings and your pairing survive the move.** The folder is renamed
+  rather than abandoned: the agent does it at launch, the Windows installer
+  does it before it writes. That matters more than tidiness, because the TLS
+  identity lives in that folder and the client pins its key — a regenerated
+  identity would have meant pairing every PC again. If the move fails, the
+  installer says so rather than starting quietly empty.
+
+- **The Mac agent looks for both of the names it has had.** 1.12.0 offered to
+  move an `iMessage Relay.app` to the Trash. This release also finds a 1.12.0
+  copy, which carries the current file name and is told apart by its
+  identifier, in either Applications folder.
+
+- The repository, the project directory and the environment file follow the
+  app: `focher/Message-Relay`, `focher/Message-Relay-releases`,
+  `Message-Relay.env`. GitHub redirects the old repository addresses.
+
+- The `latest/iMessage-Relay.dmg` and `latest/iMessage-Relay-Setup.exe`
+  download aliases are no longer updated. They were kept in step through
+  1.12.0 so that links already in circulation would not break on a rename;
+  `latest/Message-Relay.dmg` and `latest/Message-Relay-Setup.exe` are the
+  current ones.
+
 ## 1.12.0 — 1 December 2026
 
 [Mac agent](https://dl.messagerelay.app/Message-Relay-1.12.0.dmg) ·
