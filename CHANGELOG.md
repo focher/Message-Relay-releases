@@ -6,6 +6,73 @@ working. The current one is always at
 
 ---
 
+## 1.12.0 — 1 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-1.12.0.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-1.12.0.exe)
+
+```
+72e04544a1e9368f0a9e8dadbc48a6206ddc237a1a3829b9676b3f04ee4cbf5f  Message-Relay-1.12.0.dmg
+b71ac7637e6b3ceeb93656b552b809fe08e3c31e48fa2b9368d5310a7c48a38a  Message-Relay-Setup-1.12.0.exe
+```
+
+### Changed
+
+- **The app is called Message Relay.** Both halves, everywhere they are read:
+  the menu bar item, the window titles, the About pages, the Start Menu entry,
+  the Add/Remove Programs listing, the disk image, the installer, and the
+  downloads themselves — `Message-Relay-1.12.0.dmg` and
+  `Message-Relay-Setup-1.12.0.exe`. The Mac app bundle is now
+  `Message Relay.app` and the Windows program `MessageRelay.exe`.
+
+  Four things kept the old name on purpose, because none of them is the
+  product's name and renaming each would have cost something real.
+
+  The bundle identifier is still `com.focher.imessagerelay`. macOS keys Full
+  Disk Access and Automation grants to it together with the signing
+  certificate, so changing it would make every existing install lose both —
+  silently, with the old grants left behind in System Settings pointing at
+  nothing.
+
+  The Bonjour service is still `_imessagerelay._tcp`. That one is on the wire:
+  a client looking for one service type cannot find an agent advertising
+  another, so renaming it would break discovery between any two versions,
+  including the upgrade doing the renaming.
+
+  Settings still live in `~/Library/Application Support/iMessageRelay` on the
+  Mac and `%APPDATA%\iMessageRelay` on the PC. They hold the pairing token,
+  the TLS identity, the contacts cache and the read marks. The client pins the
+  Mac's key, so a moved — and therefore regenerated — TLS identity would mean
+  every paired PC had to pair again, to fix the spelling of a folder nobody
+  opens.
+
+  And `/api/v1/health` still answers `"service": "imessage-relay"`, because it
+  is a published field that something out there may be matching on.
+
+  The upgrade therefore keeps your pairing, your permissions and your settings.
+  Nothing has to be set up again.
+
+- **Both installers clear away the copy they replace.** As far as either
+  operating system is concerned a rename produces a new app rather than a new
+  version of the old one, so without this an upgrade would leave two installed
+  — and two relays on one Mac is not merely untidy. The listener allows local
+  endpoint reuse, so both would bind the same port and a PC would reach
+  whichever answered first; "Open at login" was registered by the old bundle
+  and would keep starting it; and both would sit in the Full Disk Access list
+  under names that look identical from inside.
+
+  The Windows installer runs the previous uninstaller before writing, which
+  takes the old program, its Start Menu shortcut and its Add/Remove Programs
+  entry with it. It is asked not to delete settings, so the pairing token and
+  the contacts cache survive untouched.
+
+  The Mac cannot do that from a disk image, so the agent asks the first time it
+  runs: it looks for a bundle called "iMessage Relay.app" in either
+  Applications folder, checks that it really is this app rather than something
+  that merely shares the name, and offers to move it to the Trash. Decline and
+  it stops asking. If "Open at login" was on, it is re-registered afterwards,
+  because the login item pointed at the path that just moved.
+
 ## 1.11.0 — 1 December 2026
 
 [Mac agent](https://dl.messagerelay.app/iMessage-Relay-1.11.0.dmg) ·
