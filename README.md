@@ -25,8 +25,10 @@ keeps working.
 
 ## This used to be called iMessage Relay
 
-The app was renamed in 1.12.0, and 2.0.0 finished the job — the bundle
-identifier, the Bonjour service type and the settings folder as well.
+The rename now goes all the way down: the bundle identifier, the Bonjour
+service type and the settings folder as well. The version numbering starts
+again at 1.0 and the earlier builds have been withdrawn, so the only downloads
+here are the current ones.
 
 Your settings and your pairing carry over: the Mac agent renames its folder at
 launch, the Windows installer renames its own before it writes. Two things do
@@ -38,11 +40,8 @@ not, and neither can be helped.
   point at nothing. Until Local Network is granted the PC cannot find the Mac
   on its own — *Copy Pairing String* from the menu bar still works, because it
   carries the address.
-- **Upgrade both halves together.** The Bonjour service type changed too, so a
-  1.x client cannot find a 2.x agent, or the other way round.
-
-The `latest/iMessage-Relay*` links from before the rename are no longer kept up
-to date. Use `latest/Message-Relay.dmg` and `latest/Message-Relay-Setup.exe`.
+- **Upgrade both halves together.** The Bonjour service type changed too, so
+  an old half cannot find a new one, in either direction.
 
 ## Before you install
 
@@ -65,8 +64,8 @@ installed, including yours — [what that means](https://messagerelay.app/risks)
 Every version in [CHANGELOG.md](CHANGELOG.md) lists the SHA-256 of both files.
 
 ```
-shasum -a 256 Message-Relay-2.0.1.dmg                      # macOS
-certutil -hashfile Message-Relay-Setup-2.0.1.exe SHA256    # Windows
+shasum -a 256 Message-Relay-1.0.0.dmg                      # macOS
+certutil -hashfile Message-Relay-Setup-1.0.0.exe SHA256    # Windows
 ```
 
 ## Help
