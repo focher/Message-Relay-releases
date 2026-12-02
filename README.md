@@ -13,8 +13,8 @@ decline, so this project does not use them.
 
 | | |
 |---|---|
-| **Mac agent** | [iMessage-Relay.dmg](https://dl.messagerelay.app/latest/iMessage-Relay.dmg) — the menu bar app that reads and sends through Messages. macOS 13 or later. |
-| **Windows client** | [iMessage-Relay-Setup.exe](https://dl.messagerelay.app/latest/iMessage-Relay-Setup.exe) — the app you actually look at. Windows 10 1809 or later, 64-bit. |
+| **Mac agent** | [Message-Relay.dmg](https://dl.messagerelay.app/latest/Message-Relay.dmg) — the menu bar app that reads and sends through Messages. macOS 13 or later. |
+| **Windows client** | [Message-Relay-Setup.exe](https://dl.messagerelay.app/latest/Message-Relay-Setup.exe) — the app you actually look at. Windows 10 1809 or later, 64-bit. |
 
 Both halves are needed, and they are meant to run at the same version. The
 Windows client tells you if they have drifted.
@@ -22,6 +22,13 @@ Windows client tells you if they have drifted.
 Files are served from `dl.messagerelay.app`. Every version stays at its own
 address — see [CHANGELOG.md](CHANGELOG.md) — so a link to a particular build
 keeps working.
+
+## This used to be called iMessage Relay
+
+The app was renamed in 1.12.0. Same app, same settings, same pairing: the
+upgrade carries all of it over, and both installers clear away the copy they
+replace. The download filenames changed with it, and the `latest/` links that
+used the old names still work.
 
 ## Before you install
 
@@ -44,8 +51,8 @@ installed, including yours — [what that means](https://messagerelay.app/risks)
 Every version in [CHANGELOG.md](CHANGELOG.md) lists the SHA-256 of both files.
 
 ```
-shasum -a 256 iMessage-Relay-1.11.0.dmg                      # macOS
-certutil -hashfile iMessage-Relay-Setup-1.11.0.exe SHA256    # Windows
+shasum -a 256 Message-Relay-1.12.0.dmg                      # macOS
+certutil -hashfile Message-Relay-Setup-1.12.0.exe SHA256    # Windows
 ```
 
 ## Help
