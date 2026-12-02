@@ -6,6 +6,36 @@ working. The current one is always at
 
 ---
 
+## 2.0.1 — 2 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-2.0.1.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-2.0.1.exe)
+
+```
+347499d3f0a0fe7332bee081fe3ad0c385077b5cf16b54319cea4dfd3420590a  Message-Relay-2.0.1.dmg
+51c35fd29c975029a7816b412b95f04a1379edc6fa23c6320f616c0db0814498  Message-Relay-Setup-2.0.1.exe
+```
+
+### Fixed
+
+- **2.0.0 could stop the PC finding the Mac, and say nothing about it.**
+  Local Network access is a macOS permission like Full Disk Access, keyed to
+  the bundle identifier — which 2.0.0 changed. A new identifier starts without
+  it, and a refused app is refused in silence: its Bonjour advertisement never
+  reaches the network and its own browses come back empty, with no error on
+  either side. The agent looked perfectly healthy and had simply vanished from
+  the PC's list of Macs.
+
+  The agent now looks for its own advertisement at launch, which is the only
+  way to find out, and says so when it cannot see itself — with the one thing
+  worth knowing in the meantime, which is that *Copy Pairing String* carries
+  the address and still works. Settings grew a **Local Network** row beside
+  the other two permissions, with a button that opens the right pane.
+
+  It reports "not appearing on the network" rather than "permission denied",
+  because a network that drops multicast looks exactly the same from inside
+  the agent and blaming the user for that would be wrong.
+
 ## 2.0.0 — 2 December 2026
 
 [Mac agent](https://dl.messagerelay.app/Message-Relay-2.0.0.dmg) ·
