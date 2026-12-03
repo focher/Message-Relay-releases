@@ -6,6 +6,54 @@ working. The current one is always at
 
 ---
 
+## 1.0.1 — 2 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.1.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-1.0.1.exe)
+
+```
+ce92050b678571b45afd275487fcd4cfe0913545c7eb56296d1a80104b10cc32  Message-Relay-1.0.1.dmg
+da0c8ace67d90928fca06049d45e8f640d7269f8fbdb3e32b84a302a5a8366b2  Message-Relay-Setup-1.0.1.exe
+```
+
+### Fixed
+
+- **Asking for Automation access did nothing unless Messages happened to be
+  open.** macOS will only answer the question while the app being automated is
+  running, because the check addresses an Apple event to a process; with
+  Messages closed it reports "not running" and shows no prompt at all. The
+  agent read that as "not granted", so Settings claimed the permission was
+  missing and the Request button sat there doing nothing, silently.
+
+  It now starts Messages first — without bringing it to the front — waits for
+  it to actually answer rather than merely exist, and then asks. If you refuse,
+  it says so and offers System Settings, because macOS records a refusal and
+  never asks twice. If Messages will not start, it says that instead of leaving
+  the row looking the same as before you clicked.
+
+  This only became reachable with the rename: anyone who had already granted
+  Automation never needed that button.
+
+- **Opening Settings could stutter the menu bar.** The Automation check is a
+  synchronous Apple event round trip to Messages, and it was running on the
+  main thread every time the window opened and every time you pressed
+  Re-check. Nothing waits on the answer, so it no longer blocks the interface
+  for it.
+
+- **A damaged settings file is no longer overwritten.** If `config.json`
+  exists but cannot be read, the agent used to start from defaults and
+  immediately save them over the top — minting a new access token, un-pairing
+  every PC, and destroying the old token in the process, which was very likely
+  still readable in the file. It now leaves the file exactly as it is, says
+  which file and why, and refuses to start until it is valid. A missing file
+  is still an ordinary first run.
+
+### Changed
+
+- **Copying now confirms itself.** Copy Pairing String and the address both
+  worked and said nothing, which looks exactly like a menu item that did
+  nothing. The menu bar icon flashes a tick for a moment after either.
+
 ## 1.0.0 — 2 December 2026
 
 [Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.0.dmg) ·
