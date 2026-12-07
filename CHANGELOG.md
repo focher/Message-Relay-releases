@@ -6,6 +6,58 @@ working. The current one is always at
 
 ---
 
+## 1.0.2 — 6 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.2.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-1.0.2.exe)
+
+```
+7d53b92c1face20315e2c61632282aa4603aaf1f488e041dd6d8ecf28fbad7dd  Message-Relay-1.0.2.dmg
+fdeb17fa61a42d4bd74500edacd0d4fec4c7ceb18aebcacb3e28261d4770915e  Message-Relay-Setup-1.0.2.exe
+```
+
+### Fixed
+
+- **Eight things the PC asked the Mac for were being asked at the wrong
+  address.** Every route on the agent sits under `/api/v1/`, and the client
+  wrote that prefix into each path by hand. Eight paths had been written
+  without it, so they asked for routes the Mac does not serve and were
+  refused.
+
+  Only one of them said anything: importing your Mac's pinned conversations,
+  which reported that the Mac was too old. The other seven fail quietly by
+  design, on the assumption that a refusal means an older Mac without the
+  feature. So **read marks never reached the Mac** — marking a conversation
+  read on one PC was supposed to clear it on the Mac and on every other paired
+  PC, and it only ever cleared it locally — and the send budget, the sponsor
+  state and certificate rotation never reached it either.
+
+  The prefix now lives in one place that every request goes through, and the
+  protocol checks call each read-only route against a real agent, because a
+  quietly swallowed refusal is exactly the shape this fault takes.
+
+- **Messages about an out-of-date Mac named versions that no longer exist.**
+  The numbering restarted at 1.0 with the rename, so "this Mac agent is older
+  than 1.7.0" pointed at a release higher than anything a Mac can now report,
+  and read as though a current agent were years behind. No message names a
+  version any more.
+
+- **Opening an image showed its top-left corner.** The viewer applied its zoom
+  by sizing the image element but told WPF not to scale the picture to it, so
+  the picture was drawn at full size and clipped to a smaller box. It now
+  scales, and stays fitted when the window is resized.
+
+- **Fit, 100% and Copy were unreadable.** The viewer's toolbar was the one
+  dark surface in a light app, and those buttons take their text colour from
+  the shared palette — near-black text on a near-black bar. The picture still
+  sits on a dark backdrop; the bar now matches the rest of the app.
+
+### Changed
+
+- **Copying an image says so.** A clipboard write leaves nothing behind on
+  screen, which made a button that worked look exactly like one that did
+  nothing.
+
 ## 1.0.1 — 2 December 2026
 
 [Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.1.dmg) ·
