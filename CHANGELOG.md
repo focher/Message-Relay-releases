@@ -6,6 +6,63 @@ working. The current one is always at
 
 ---
 
+## 1.0.3 — 9 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.3.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-1.0.3.exe)
+
+```
+790bfd74d813199b2aea3d10f0e4cbe165baeedd5cbf0decaf734d26fd15c220  Message-Relay-1.0.3.dmg
+34f31f8e0168aba9764049151f03f41d9bbf7480193285c5c387cd6b5d0a8162  Message-Relay-Setup-1.0.3.exe
+```
+
+### Added
+
+- **Contact pictures, from the three places Messages keeps them.** The Windows
+  client drew initials because the PC had none and no way to get any. The Mac
+  now serves them: the photo somebody shared on their Contact Photo & Poster,
+  the photo on their address book card, and the photo set on a group
+  conversation. On a Mac with 2,222 known addresses, 102 people and 15 groups
+  have one.
+
+  Nothing new is granted. All three stores fall under the Full Disk Access the
+  agent already needs for Messages; there is no Contacts permission and no
+  second prompt. Pictures arrive square, scaled for display, and are cached on
+  the PC so they load instantly after the first time.
+
+- **Names from your Mac, with nothing to set up.** Your Mac holds the address
+  book Messages itself uses, so it is now a contacts source alongside Google,
+  iCloud and Microsoft 365 — and the only one with no sign-in, no app-specific
+  password and no developer registration. **Settings → Contacts → Your Mac**.
+
+  A PC that has no other source set up reads them on its first connection,
+  because the alternative is a window full of phone numbers next to a Mac that
+  knows every one of them. **Disconnect** is remembered, and the Mac is not
+  asked again until you choose it.
+
+  This includes the names attached to shared Contact Photo & Posters, which
+  exist for people who are not in your address book at all. Those are labelled:
+  hovering one says the name came from them rather than from you, because a
+  name somebody broadcast is a different claim from one you filed yourself.
+  Where both exist, your own record wins.
+
+### Changed
+
+- **The Windows sidebar now follows Messages.** Pinned conversations are a grid
+  of faces above the list rather than rows at the top of it, and they no longer
+  appear twice. Rows show the name over two lines of preview with the time at
+  the top right, unread is a dot on the leading edge instead of a count on the
+  trailing one, and a selected row is a rounded blue fill.
+
+- **Groups show who is speaking.** An incoming message in a group gets the
+  sender's face beside it, and a group with no photo draws its members
+  clustered, as Messages does. A two-person chat no longer captions every
+  incoming bubble with the only name it could possibly be.
+
+- **People without a picture get a monogram**, not a grey blank — except for a
+  bare phone number, which gets an anonymous figure. Initials made out of a
+  phone number would read as a name the client had worked out.
+
 ## 1.0.2 — 6 December 2026
 
 [Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.2.dmg) ·
