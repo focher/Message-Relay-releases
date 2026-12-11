@@ -6,6 +6,41 @@ working. The current one is always at
 
 ---
 
+## 1.0.4 — 10 December 2026
+
+[Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.4.dmg) ·
+[Windows client](https://dl.messagerelay.app/Message-Relay-Setup-1.0.4.exe)
+
+```
+8de0ae69b2c54551ae1928d9e33e740467abad2d24e79c26c5cd8ef45e7e2ff3  Message-Relay-1.0.4.dmg
+74e4033487bf06f0ed32020091a2a7e21810fd998d0ce3091584ac8e04bac2a3  Message-Relay-Setup-1.0.4.exe
+```
+
+### Fixed
+
+- **Two conversations looked open at once.** Pinned conversations live in the
+  grid of circles above the list and are kept out of the list below. The list
+  tied its blue highlight straight to whichever conversation was open, so
+  opening a pinned one handed the list a row it does not contain — and Windows
+  responds to that by leaving the previous row highlighted. You would open a
+  pinned conversation, see its circle ringed, and the conversation you had been
+  reading stayed lit underneath as though both were open. The list now clears
+  its highlight whenever the open conversation is a circle instead of a row.
+
+### Changed
+
+- **A reaction sent as text now quotes the message exactly.** A Mac cannot
+  attach a real tapback, so a reaction travels as the sentence Apple itself
+  falls back to — `Liked “dinner at 7?”`. Earlier versions shortened the quote
+  at 120 characters and flattened it onto one line. That quietly broke the
+  clients that turn the sentence back into a badge under the message it refers
+  to: they match the quote against a message they already hold, and a quote
+  that has been cut or reflowed matches nothing, so it stays on screen as a
+  sentence. The quote is now the message whole and unaltered — every character,
+  line breaks kept — matched against a live Messages history to be sure it is
+  byte-for-byte what Apple writes. Sentences from older versions are still
+  read, since they are already in people's transcripts.
+
 ## 1.0.3 — 9 December 2026
 
 [Mac agent](https://dl.messagerelay.app/Message-Relay-1.0.3.dmg) ·
